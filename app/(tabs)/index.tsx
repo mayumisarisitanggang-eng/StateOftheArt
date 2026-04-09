@@ -1,52 +1,112 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
-
-// 1. Komponen Anak nerima Props
-const Header = (props) => (
-  <View style={styles.header}>
-    <Text style={styles.headerText}>Project: {props.title}</Text>
-  </View>
-);
+import { useState } from "react";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
 
 export default function App() {
-  // 2. Definisi State
-  const [name, setName] = useState('');
   const [count, setCount] = useState(0);
+  const [name, setName] = useState("");
+  const [bgColor, setBgColor] = useState("#f2f2f2");
 
-  // 3. Intro useEffect  
-  useEffect(() => {
-    console.log('App Mounted / Rendered');
-  }, []);
+  // fungsi tambah
+  const tambah = () => {
+    setCount(count + 1);
+  };
+
+  // fungsi kurang (tidak boleh minus)
+  const kurang = () => {
+    if (count > 0) {
+      setCount(count - 1);
+    }
+  };
+
+  // ganti warna random
+  const gantiWarna = () => {
+    const colors = ["#f2f2f2", "#ffd6d6", "#d6ffd6", "#d6e0ff", "#fff0b3"];
+    const random = colors[Math.floor(Math.random() * colors.length)];
+    setBgColor(random);
+  };
 
   return (
-    <View style={styles.container}>
-      <Header title="Counter Interactive" />
+    <View style={[styles.container, { backgroundColor: bgColor }]}>
 
+      {/* COUNTER */}
+      <Text style={styles.title}>Counter</Text>
+      <Text style={styles.counter}>{count}</Text>
+
+      <View style={styles.row}>
+        <TouchableOpacity style={styles.button} onPress={kurang}>
+          <Text style={styles.textBtn}>-</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.button} onPress={tambah}>
+          <Text style={styles.textBtn}>+</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* GREETING */}
+      <Text style={styles.title}>Masukkan Nama</Text>
       <TextInput
         style={styles.input}
-        placeholder="Masukkan nama lo..."
-        placeholderTextColor="#666"
-        onChangeText={(text) => setName(text)} // Event 1
+        placeholder="Ketik nama..."
+        value={name}
+        onChangeText={setName}
       />
 
-      <Text style={styles.result}>Halo, {name || 'Bro'}!</Text>
+      <Text style={styles.greeting}>
+        Halo, {name ? name : "..."}!
+      </Text>
 
-      <TouchableOpacity 
-        style={styles.btn} 
-        onPress={() => setCount(count + 1)} // Event 2
-      >
-        <Text style={styles.btnText}>Klik Aku: {count}</Text>
+      {/* GANTI WARNA */}
+      <TouchableOpacity style={styles.colorBtn} onPress={gantiWarna}>
+        <Text style={styles.textBtn}>Ganti Warna</Text>
       </TouchableOpacity>
+
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#000', padding: 20, justifyContent: 'center' },
-  header: { marginBottom: 40, borderBottomWidth: 1, borderColor: '#ffff99' },
-  headerText: { color: '#ffff99', fontSize: 18, fontWeight: 'bold' },
-  input: { backgroundColor: '#111', color: '#fff', padding: 15, borderRadius: 10, marginBottom: 20, borderWidth: 1, borderColor: '#333' },
-  result: { color: '#fff', fontSize: 22, textAlign: 'center', marginBottom: 20 },
-  btn: { backgroundColor: '#ffff99', padding: 15, borderRadius: 15, alignItems: 'center' },
-  btnText: { color: '#000', fontWeight: 'bold' }
+  container: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 20,
+    marginTop: 20,
+    fontWeight: "bold",
+  },
+  counter: {
+    fontSize: 50,
+    marginVertical: 10,
+  },
+  row: {
+    flexDirection: "row",
+  },
+  button: {
+    backgroundColor: "#4CAF50",
+    padding: 15,
+    margin: 10,
+    borderRadius: 10,
+  },
+  textBtn: {
+    color: "white",
+    fontSize: 20,
+  },
+  input: {
+    borderWidth: 1,
+    width: 200,
+    padding: 10,
+    marginTop: 10,
+    borderRadius: 10,
+  },
+  greeting: {
+    fontSize: 18,
+    marginTop: 10,
+  },
+  colorBtn: {
+    backgroundColor: "#2196F3",
+    padding: 15,
+    marginTop: 20,
+    borderRadius: 10,
+  },
 });

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -10,7 +10,7 @@ import {
 export default function App() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("");
-  const [bgColor, setBgColor] = useState("#6C63FF");
+  const [bgColor, setBgColor] = useState("#F8E8EE");
 
   const tambah = () => setCount(count + 1);
 
@@ -19,7 +19,7 @@ export default function App() {
   };
 
   const gantiWarna = () => {
-    const colors = ["#6C63FF", "#FF6B6B", "#4ECDC4", "#FFD93D", "#1A535C"];
+    const colors = ["#F8E8EE", "#E3DFFD", "#EAF6F6", "#FFF4E0", "#FDE2E4"];
     const random = colors[Math.floor(Math.random() * colors.length)];
     setBgColor(random);
   };
@@ -29,7 +29,7 @@ export default function App() {
       <View style={styles.card}>
 
         {/* TITLE */}
-        <Text style={styles.title}>✨ Magic Dashboard</Text>
+        <Text style={styles.title}>Magic Dashboard</Text>
 
         {/* COUNTER */}
         <Text style={styles.counter}>{count}</Text>
@@ -47,20 +47,20 @@ export default function App() {
         {/* INPUT */}
         <TextInput
           style={styles.input}
-          placeholder="Masukkan nama kamu..."
+          placeholder="Masukkan nama..."
           placeholderTextColor="#999"
           value={name}
-          onChangeText={setName}
+          onChangeText={(text) => setName(text)}
         />
 
         {/* GREETING */}
         <Text style={styles.greeting}>
-          {name ? `Halo, ${name}! 👋` : "Halo, teman! 👋"}
+          {name ? `Halo, ${name}` : "Halo"}
         </Text>
 
-        {/* BUTTON COLOR */}
+        {/* BUTTON */}
         <TouchableOpacity style={styles.colorBtn} onPress={gantiWarna}>
-          <Text style={styles.colorText}>Ganti Tema 🎨</Text>
+          <Text style={styles.colorText}>Ganti Tema</Text>
         </TouchableOpacity>
 
       </View>
@@ -81,20 +81,20 @@ const styles = StyleSheet.create({
     padding: 25,
     borderRadius: 20,
     alignItems: "center",
-    elevation: 10,
+    elevation: 8,
   },
 
   title: {
-    fontSize: 22,
-    fontWeight: "bold",
-    marginBottom: 20,
-    color: "#333",
+    fontSize: 20,
+    fontWeight: "600",
+    marginBottom: 15,
+    color: "#444",
   },
 
   counter: {
-    fontSize: 60,
+    fontSize: 55,
     fontWeight: "bold",
-    color: "#6C63FF",
+    color: "#D16BA5",
   },
 
   row: {
@@ -103,47 +103,48 @@ const styles = StyleSheet.create({
   },
 
   btnMinus: {
-    backgroundColor: "#FF6B6B",
-    padding: 15,
+    backgroundColor: "#F8C8DC",
+    padding: 14,
     marginHorizontal: 10,
     borderRadius: 50,
-    width: 60,
+    width: 55,
     alignItems: "center",
   },
 
   btnPlus: {
-    backgroundColor: "#4ECDC4",
-    padding: 15,
+    backgroundColor: "#D16BA5",
+    padding: 14,
     marginHorizontal: 10,
     borderRadius: 50,
-    width: 60,
+    width: 55,
     alignItems: "center",
   },
 
   btnText: {
     color: "#fff",
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: "bold",
   },
 
   input: {
     width: "100%",
     borderWidth: 1,
-    borderColor: "#ddd",
+    borderColor: "#eee",
     padding: 12,
     borderRadius: 12,
     marginTop: 10,
+    backgroundColor: "#fafafa",
   },
 
   greeting: {
-    fontSize: 18,
+    fontSize: 16,
     marginTop: 15,
-    color: "#333",
+    color: "#555",
   },
 
   colorBtn: {
-    backgroundColor: "#6C63FF",
-    padding: 15,
+    backgroundColor: "#D16BA5",
+    padding: 14,
     borderRadius: 12,
     marginTop: 20,
     width: "100%",
@@ -152,6 +153,6 @@ const styles = StyleSheet.create({
 
   colorText: {
     color: "#fff",
-    fontWeight: "bold",
+    fontWeight: "600",
   },
 });
